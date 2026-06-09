@@ -3,7 +3,7 @@ from langchain_mcp_adapters.client import MultiServerMCPClient
 # 高德地图 mcp server config
 gaode_map_server_config = {
     "url": "https://mcp.amap.com/mcp?key=5597fe715b007a5a3ae2159db99d86e0",
-    "transport": "streamable_http",   # ✅ correct key name for newer versions
+    "transport": "streamable_http",
 }
 
 # 12306 mcp server config

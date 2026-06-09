@@ -1,22 +1,47 @@
-from langchain.agents.middleware.summarization import DEFAULT_SUMMARY_PROMPT
-from langchain_openai import ChatOpenAI
+import asyncio
 
-from agent.env_utils import DEEPSEEK_API_KEY, DEEPSEEK_BASE_URL, DASHSCOPE_API_KEY, DASHSCOPE_API_URL
+from langchain.agents.middleware.summarization import DEFAULT_SUMMARY_PROMPT
 from langchain_deepseek import ChatDeepSeek
+from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_openai import ChatOpenAI
+from agent.env_utils import DEEPSEEK_API_KEY, DEEPSEEK_BASE_URL, DASHSCOPE_API_KEY, DASHSCOPE_API_URL
 from langchain_community.chat_models import ChatTongyi
 
+from env_utils import OPENAI_API_KEY, OPENAI_BASE_URL
 
-#使用 LangChain + OpenAI 兼容接口（最推荐
-deepseek_llm = ChatOpenAI(
-    api_key=DEEPSEEK_API_KEY,
-    base_url=DEEPSEEK_BASE_URL,
-    model="deepseek-chat",
-)
-
-#使用 LangChain 社区原生适配 (langchain_community)
-# deepseek_llm = ChatDeepSeek(
+# 使用 LangChain + OpenAI 兼容接口（最推荐
+# deepseek_llm = ChatOpenAI(
+#     api_key=DEEPSEEK_API_KEY,
+#     base_url=DEEPSEEK_BASE_URL,
 #     model="deepseek-chat",
 # )
+
+
+#使用 LangChain 社区原生适配 (langchain_community)
+deepseek_llm = ChatDeepSeek(
+    model="deepseek-chat",
+)
+# response = deepseek_llm.invoke("介绍一下你自己")
+# print(response.content)
+
+
+google_llm = ChatGoogleGenerativeAI(
+    model="gemini-2.5-flash",
+    temperature=0.7,
+)
+# response = google_llm.invoke("介绍一下你自己")
+# print(response.content)
+
+openai_llm = ChatOpenAI(
+    model="gpt-5.2",
+    temperature=0.7,
+    api_key=OPENAI_API_KEY,
+    base_url=OPENAI_BASE_URL,
+)
+# response = openai_llm.invoke("介绍一下你自己")
+# print(response.content)
+
+
 
 #1.利用阿里云提供的 OpenAI 兼容接口
 # dashscope_llm = ChatOpenAI(
@@ -32,6 +57,10 @@ dashscope_llm = ChatTongyi(
     temperature=0.6,
     dashscope_api_key = DASHSCOPE_API_KEY,
 )
+
+# response = dashscope_llm.invoke("介绍一下你自己")
+# print(response.content)
+
 
 DEFAULT_SUMMARY_PROMPT = '''<角色>
 上下文提取助手
@@ -135,5 +164,4 @@ system_prompt = '''
 - "今天星期几？" → 自己回复
 - "那个...天气怎么样？"（地点不明）→ 主动询问："请问您想查询哪个城市的天气？"
 '''
-
 
